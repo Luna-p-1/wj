@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温竞的个人主页</title>
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        background-color: #f5f5f5; 
+        font-family: "微软雅黑", "PingFang SC", sans-serif;
+        line-height: 1.6;
+        color: #333; 
+        padding: 0; 
+    }
+  
+    .container {
+        max-width: 1000px; 
+        margin: 0 auto; 
+        background-color: white; 
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
+        border-radius: 10px; 
+        overflow: hidden; 
+    }
+    
+    header {
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); 
+        color: white; 
+        padding: 60px 40px;
+        text-align: center; 
+        position: relative;
+    }
+    
+    header::after {
+        content: ''; 
+        position: absolute; 
+        bottom: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 10px; 
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,133.3C672,117,768,107,864,117.3C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover; 
+    }
+    
+    h1 {
+        font-size: 2.5em; 
+        margin-bottom: 10px; 
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    .subtitle {
+        font-size: 1.2em; 
+        opacity: 0.9; 
+    }
+    
+    .content {
+        padding: 40px;
+    }
+    
+    section {
+        margin-bottom: 50px; 
+        position: relative; 
+    }
+    
+    h2 {
+        color: #ff6b81; 
+        font-size: 1.8em; 
+        margin-bottom: 25px; 
+        padding-bottom: 10px; 
+        border-bottom: 3px solid #ffd7df;
+        position: relative; 
+    }
+    
+    h2::after {
+        content: ''; 
+        position: absolute; 
+        bottom: -3px;
+        left: 0; 
+        width: 80px; 
+        height: 3px; 
+        background-color: #ff6b81;
+    }
+    
+    .about {
+        display: flex; 
+        align-items: center; 
+        flex-wrap: wrap; 
+        gap: 30px; 
+    }
+    
+    .avatar-container {
+        flex: 0 0 200px; 
+        text-align: center; 
+    }
+    
+    .avatar {
+        width: 180px; 
+        height: 230px;
+        border: 5px solid #fff; 
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); 
+        transition: transform 0.3s ease; 
+    }
+    
+    .avatar:hover {
+        transform: scale(1.05); 
+    }
+    
+    .about-text {
+        flex: 1; 
+        min-width: 300px; 
+    }
+    
+    .about-text p {
+        font-size: 1.1em; 
+        line-height: 1.8; 
+        color: #555;
+    }
+    
+    .skills {
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+        gap: 25px; 
+    }
+    
+    .skill-card {
+        background-color: #f9f9f9;
+        padding: 25px; 
+        border-radius: 10px; 
+        border-left: 4px solid #ff6b81; 
+        transition: all 0.3s ease; 
+    }
+    
+    .skill-card:hover {
+        transform: translateY(-5px); 
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); 
+    }
+    
+    .skill-card h3 {
+        color: #ff6b81;
+        margin-bottom: 15px; 
+        font-size: 1.3em; 
+    }
+    
+    .skill-card ul {
+        list-style: none; 
+    }
+   
+    .skill-card li {
+        padding: 8px 0;
+        padding-left: 20px;
+        position: relative; 
+    }
+    
+    .skill-card li::before {
+        content: '•'; 
+        color: #ff6b81; 
+        font-weight: bold;
+        position: absolute; 
+        left: 0; 
+    }
+    
+    .links {
+        display: flex;
+        flex-wrap: wrap; 
+        gap: 20px;
+        margin-top: 20px; 
+    }
+    
+    .link-btn {
+        display: inline-block; 
+        padding: 12px 25px; 
+        background-color: #ff6b81; 
+        color: white;
+        text-decoration: none; 
+        border-radius: 50px; 
+        font-weight: 600; 
+        transition: all 0.3s ease; 
+        box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3);
+    }
+    
+    .link-btn:hover {
+        background-color: #ff4757; 
+        transform: translateY(-3px); 
+        box-shadow: 0 6px 15px rgba(255, 107, 129, 0.4); 
+    }
+    
+    .contact-info {
+        display: flex; 
+        flex-wrap: wrap;
+        gap: 30px; 
+    }
+    
+    .contact-item {
+        flex: 1; 
+        min-width: 250px;
+        background-color: #f9f9f9; 
+        padding: 25px;
+        border-radius: 10px; 
+        text-align: center;
+        transition: all 0.3s ease; 
+    }
+ 
+    .contact-item:hover {
+        transform: translateY(-5px); 
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .contact-item h3 {
+        color: #ff6b81; 
+        margin-bottom: 15px;
+        font-size: 1.2em;
+    }
+    
+    .form-container {
+        background-color: #f9f9f9; 
+        padding: 30px; 
+        border-radius: 10px; 
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05); 
+    }
+    
+    form {
+        display: flex;
+        flex-direction: column; 
+        gap: 20px; 
+    }
+  
+    .form-group {
+        display: flex; 
+        flex-direction: column; 
+        gap: 8px; 
+    }
+    
+    label {
+        font-weight: 600; 
+        color: #555; 
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        padding: 12px; 
+        border: 2px solid #ddd; 
+        border-radius: 6px; 
+        font-size: 1em; 
+        transition: all 0.3s ease; 
+    }
+    
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+        outline: none; 
+        border-color: #ff6b81; 
+        box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.1);
+    }
+    
+    textarea {
+        resize: vertical; 
+        min-height: 150px; 
+    }
+    
+    .submit-btn {
+        align-self: flex-start; 
+        padding: 12px 30px; 
+        background-color: #ff6b81; 
+        color: white; 
+        border: none; 
+        border-radius: 50px; 
+        font-size: 1em; 
+        font-weight: 600; 
+        cursor: pointer; 
+        transition: all 0.3s ease; 
+        box-shadow: 0 4px 10px rgba(255, 107, 129, 0.3); 
+    }
+    
+    .submit-btn:hover {
+        background-color: #ff4757; 
+        transform: translateY(-3px); 
+        box-shadow: 0 6px 15px rgba(255, 107, 129, 0.4); 
+    }
+    
+    footer {
+        background-color: #333; 
+        color: white; 
+        text-align: center; 
+        padding: 30px; 
+        margin-top: 50px; 
+        border-radius: 0 0 10px 10px; 
+    }
+    
+    footer p {
+        opacity: 0.8; 
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            margin: 0 10px; 
+            border-radius: 5px;
+        }
+        
+        header {
+            padding: 40px 20px; 
+        }
+        
+        h1 {
+            font-size: 2em;
+        }
+        
+        .content {
+            padding: 20px; 
+        }
+        
+        .about {
+            flex-direction: column; 
+            text-align: center; 
+        }
+        
+        .skills {
+            grid-template-columns: 1fr;
+        }
+        
+        .contact-info {
+            flex-direction: column; 
+        }
+        
+        .submit-btn {
+            align-self: stretch; 
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>欢迎来到wj的个人主页</h1>
+            <p class="subtitle">热爱编程的学习者 | 持续探索技术的奥秘</p>
+        </header>
+        
+        <div class="content">
+            <section id="about">
+                <h2>关于我</h2>
+                <div class="about">
+                    <div class="avatar-container">
+                        <img src="wj.jpg" alt="个人头像" class="avatar">
+                    </div>
+                    <div class="about-text">
+                        <p>我叫wj，一名热爱编程的学习者，喜欢用代码解决问题，持续学习新的技术。我相信技术的力量可以改变世界，因此我不断努力提升自己的技能，探索编程的无限可能。</p>
+                        <p>我热衷于将理论知识应用到实际项目中，通过实践来加深对技术的理解。同时，我也乐于分享我的学习心得和经验，希望能与更多志同道合的人一起成长。</p>
+                    </div>
+                </div>
+            </section>
+        
+            <section id="skills">
+                <h2>我的技能</h2>
+                <div class="skills">
+                    <div class="skill-card">
+                        <h3>Python</h3>
+                        <ul>
+                            <li>爬虫开发</li>
+                            <li>Pandas数据分析</li>
+                            <li>基础算法与数据结构</li>
+                            <li>Python自动化脚本</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>前端开发</h3>
+                        <ul>
+                            <li>HTML5/CSS3网页设计</li>
+                            <li>响应式布局</li>
+                            <li>基础JavaScript</li>
+                            <li>前端工具使用</li>
+                        </ul>
+                    </div>
+                    <div class="skill-card">
+                        <h3>其他技能</h3>
+                        <ul>
+                            <li>扎实的数学知识</li>
+                            <li>问题分析与解决能力</li>
+                            <li>学习能力与适应能力</li>
+                            <li>团队协作与沟通能力</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="links">
+                <h2>常浏览的网页</h2>
+                <div class="links">
+                    <a href="https://www.doubao.com/chat/?channel=baidu_sem&source=dbweb_sem_pinp_hexin_ocpc_faxx_31&ad_platform_id=baidusearch_lead&account_id=68436484&a_planid=1506205280&a_unitid=13072596514&a_keywordid=1288300621469&a_creative=135513729176&a_matchtype=2&a_dongtai=0&a_trig_flag=nm&a_crowdid=0&a_kw_enc_utf8=%E8%B1%86%E5%8C%85%E7%BD%91%E9%A1%B5&ug_semver=v2.0.0&bd_vid=10229619125532004105" class="link-btn" target="_blank">豆包</a>
+                    <a href="https://www.python.org" class="link-btn" target="_blank">Python官网</a>
+                    <a href="https://developer.mozilla.org/zh-CN/" class="link-btn" target="_blank">MDN Web Docs</a>
+                    <a href="https://github.com" class="link-btn" target="_blank">GitHub</a>
+                </div>
+            </section>
+            
+            <section id="contact">
+                <h2>联系我</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>联系方式</h3>
+                        <p>15648806130</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>姓名</h3>
+                        <p>温竞</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>邮箱</h3>
+                        <p>15648806130@163.com</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="massage">
+                <h2>可以给我留言呦~</h2>
+                <div class="form-container">
+                    <form action="mailto:156***@163.com" method="post" enctype="text/plain">
+                        <div class="form-group">
+                            <label for="name">你的名字</label>
+                            <input type="text" id="name" name="name" placeholder="请输入你的名字" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">你的邮箱</label>
+                            <input type="email" id="email" name="email" placeholder="请输入你的邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">你的留言</label>
+                            <textarea id="message" name="message" placeholder="请输入你想对我说的话"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">提交留言</button>
+                        <p style="font-size: 0.9em; color: #666; margin-top: 10px;">提交后会打开邮件客户端发送留言</p>
+                    </form>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>© 2026 wj的个人主页 | 制作</p>
+        </footer>
+    </div>
+</body>
+</html>
